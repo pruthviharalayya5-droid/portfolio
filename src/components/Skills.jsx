@@ -1,7 +1,8 @@
+
 const skillGroups = [
   {
     title: 'Programming',
-    items: ['C', 'C++', 'Java', 'Python'],
+    items: ['C', 'Java', 'Python'],
   },
   {
     title: 'Web / Development',
@@ -27,31 +28,61 @@ const skillGroups = [
 
 function Skills() {
   return (
-    <section id="skills" className="section-shell">
-      <div className="section-heading">
-        <p className="section-tag">Skills</p>
-        <h2>Technical foundations and practical interests.</h2>
-      </div>
+    <section id="skills" className="section-shell relative overflow-hidden">
 
-      <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {skillGroups.map((group) => (
-          <div
-            key={group.title}
-            className="rounded-[26px] border border-slate-800 bg-slate-900/60 p-6 shadow-[0_10px_25px_rgba(2,6,23,0.18)] transition hover:-translate-y-0.5 hover:border-cyan-500/40 hover:bg-slate-900"
-          >
-            <h3 className="mb-5 text-lg font-semibold text-slate-100">{group.title}</h3>
-            <div className="flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-slate-200 shadow-sm shadow-slate-950/20 transition hover:border-cyan-400 hover:text-cyan-300"
-                >
-                  {item}
-                </span>
-              ))}
+      <div className="pointer-events-none absolute -right-32 top-20 h-72 w-72 rounded-full bg-[#D4AF37]/10 blur-[110px]" />
+
+      <div className="relative z-10">
+
+        <div className="section-heading">
+          <p className="section-tag text-[#E31E36]">MY SKILLS</p>
+          <h2>Technical foundations and practical interests.</h2>
+        </div>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+
+          {skillGroups.map((group, index) => (
+            <div
+              key={group.title}
+              className="group relative overflow-hidden rounded-[26px] border border-[#E31E36]/20 bg-[#180a0f]/80 p-6 shadow-lg shadow-black/20 transition duration-500 hover:-translate-y-2 hover:border-[#D4AF37]/50 hover:shadow-xl hover:shadow-red-950/30"
+            >
+
+              <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#E31E36]/10 blur-3xl transition duration-500 group-hover:bg-[#D4AF37]/15" />
+
+              <div className="relative">
+
+                <div className="mb-5 flex items-center gap-3">
+
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E31E36]/30 bg-[#E31E36]/10 font-mono text-sm font-bold text-[#D4AF37]">
+                    0{index + 1}
+                  </span>
+
+                  <h3 className="text-lg font-bold text-white">
+                    {group.title}
+                  </h3>
+
+                </div>
+
+                <div className="mb-5 h-px w-full bg-gradient-to-r from-[#E31E36]/50 via-[#D4AF37]/20 to-transparent" />
+
+                <div className="flex flex-wrap gap-2">
+
+                  {group.items.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full border border-slate-700/80 bg-black/30 px-3 py-2 text-sm font-medium text-slate-300 transition duration-300 hover:border-[#D4AF37]/60 hover:bg-[#D4AF37]/10 hover:text-[#D4AF37]"
+                    >
+                      {item}
+                    </span>
+                  ))}
+
+                </div>
+
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+
+        </div>
       </div>
     </section>
   );

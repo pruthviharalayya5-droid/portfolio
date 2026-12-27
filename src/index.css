@@ -4,8 +4,8 @@
   font-family: Inter, 'Segoe UI', sans-serif;
   line-height: 1.5;
   font-weight: 400;
-  color: #e2e8f0;
-  background-color: #111827;
+  color: #f3eeee;
+  background-color: #090909;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -21,7 +21,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: #111827;
+  background: #090909;
 }
 
 * {
@@ -34,8 +34,8 @@ img {
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.3);
-  color: #f8fafc;
+  background: rgba(213, 164, 58, 0.35);
+  color: #fff8f0;
 }
 
 html, body, #root {
@@ -76,7 +76,7 @@ html, body, #root {
   font-size: clamp(2rem, 3vw, 3rem);
   line-height: 1.1;
   letter-spacing: -0.04em;
-  color: #f8fafc;
+  color: #fff8f0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -90,4 +90,274 @@ html, body, #root {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+
+/* RCB-inspired visual identity: bold red, deep black and championship gold. */
+:root {
+  --rcb-red: #c8102e;
+  --rcb-red-bright: #ed1c3b;
+  --rcb-gold: #d5a43a;
+  --rcb-black: #090909;
+  --rcb-panel: #151112;
+  --rcb-border: #382127;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 12% 5%, rgba(200, 16, 46, 0.16), transparent 34rem),
+    radial-gradient(ellipse at 92% 42%, rgba(213, 164, 58, 0.07), transparent 30rem),
+    var(--rcb-black);
+}
+
+/* Keep the existing layout and components; recolor their Tailwind utility classes. */
+[class*="text-cyan-"] { color: var(--rcb-gold) !important; }
+[class*="bg-cyan-"] { background-color: var(--rcb-red) !important; }
+[class*="border-cyan-"] { border-color: rgba(213, 164, 58, 0.48) !important; }
+[class*="hover\\:text-cyan-"]:hover { color: var(--rcb-gold) !important; }
+[class*="hover\\:bg-cyan-"]:hover { background-color: var(--rcb-red-bright) !important; }
+[class*="hover\\:border-cyan-"]:hover { border-color: var(--rcb-gold) !important; }
+
+.bg-gray-900, .bg-slate-950, .bg-slate-900\/60, .bg-slate-900\/90,
+.bg-slate-950\/40, .bg-slate-950\/50, .bg-slate-950\/70, .bg-slate-950\/80 {
+  background-color: rgba(17, 12, 14, 0.92) !important;
+}
+
+.border-slate-800, .border-slate-800\/80, .border-slate-700 {
+  border-color: var(--rcb-border) !important;
+}
+
+.text-slate-100 { color: #fff8f0 !important; }
+.text-slate-200 { color: #eee4df !important; }
+.text-slate-300 { color: #d2c5c2 !important; }
+.text-slate-400 { color: #b7a7a5 !important; }
+.text-slate-500, .text-slate-600 { color: #9a8586 !important; }
+
+/* Red accent line and subtle gold focus states. */
+header {
+  box-shadow: 0 1px 0 rgba(213, 164, 58, 0.12), 0 10px 35px rgba(0, 0, 0, 0.22);
+}
+
+section[id] { scroll-margin-top: 5.5rem; }
+
+.section-tag {
+  color: var(--rcb-red-bright) !important;
+}
+
+.section-heading h2 {
+  text-wrap: balance;
+}
+
+article, .section-shell > div > div > div {
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--rcb-gold);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(200, 16, 46, 0.55);
+  color: #fff;
+}
+
+
+/* RCB HERO ANIMATIONS */
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(45px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateX(45px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero-content {
+  animation: heroReveal 1s ease-out both;
+}
+
+.hero-card {
+  animation: cardReveal 1.2s ease-out both;
+  animation-delay: 0.2s;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content,
+  .hero-card {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
+
+/* RCB SCROLL REVEAL ANIMATIONS */
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(55px);
+  filter: blur(5px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s ease;
+  will-change: opacity, transform, filter;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* RCB RED AND GOLD HOVER EFFECT */
+
+.reveal-section section {
+  transition: box-shadow 0.4s ease;
+}
+
+.reveal-section section:hover {
+  box-shadow: 0 0 25px rgba(227, 30, 54, 0.12);
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+
+
+/* CINEMATIC RCB SCROLL EXPERIENCE */
+
+.reveal-section {
+  opacity: 0;
+  will-change: transform, opacity, filter;
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-up {
+  transform: translateY(90px);
+  filter: blur(8px);
+}
+
+.reveal-left {
+  transform: translateX(-100px);
+  filter: blur(8px);
+}
+
+.reveal-right {
+  transform: translateX(100px);
+  filter: blur(8px);
+}
+
+.reveal-zoom {
+  transform: scale(0.82);
+  filter: blur(10px);
+}
+
+.reveal-active {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* STADIUM LIGHTING */
+
+body {
+  background-image:
+    radial-gradient(ellipse at 10% 15%, rgba(200, 16, 46, 0.13), transparent 35%),
+    radial-gradient(ellipse at 90% 45%, rgba(213, 164, 58, 0.08), transparent 35%),
+    radial-gradient(ellipse at 50% 90%, rgba(200, 16, 46, 0.08), transparent 40%);
+  background-attachment: fixed;
+}
+
+/* GOLDEN SECTION ACCENTS */
+
+.reveal-section section {
+  position: relative;
+}
+
+.reveal-section article {
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.reveal-section article:hover {
+  transform: translateY(-8px);
+  border-color: rgba(213, 164, 58, 0.65);
+  box-shadow:
+    0 12px 35px rgba(200, 16, 46, 0.16),
+    0 0 20px rgba(213, 164, 58, 0.08);
+}
+
+/* RED AND GOLD GLOW */
+
+@keyframes rcbGlow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(200, 16, 46, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(200, 16, 46, 0.3);
+  }
+}
+
+.hero-card {
+  animation:
+    cardReveal 1.2s ease-out 0.2s both,
+    rcbGlow 4s ease-in-out 1.5s infinite;
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  .hero-card {
+    animation: none;
+  }
+}
+
+/* PREVENT HORIZONTAL SCROLLING */
+
+html,
+body {
+  overflow-x: clip;
 }

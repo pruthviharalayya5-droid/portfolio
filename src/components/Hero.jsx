@@ -1,176 +1,167 @@
-import {
-  ArrowDown,
-  ArrowRight,
-  Code2,
-} from 'lucide-react';
+
+import { ArrowRight, ArrowDown, Code2 } from 'lucide-react';
 
 function Hero() {
   return (
     <section
       id="top"
-      className="section-shell flex min-h-[calc(100vh-73px)] items-center"
+      className="section-shell relative flex min-h-[calc(100vh-73px)] items-center overflow-hidden bg-[#100609]"
     >
-      <div className="grid w-full items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+      {/* Animated background */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -left-32 top-10 h-96 w-96 animate-pulse rounded-full bg-[#E31E36]/15 blur-[120px]" />
+        <div className="absolute -right-32 top-1/4 h-96 w-96 animate-pulse rounded-full bg-[#D4AF37]/10 blur-[120px] [animation-delay:1s]" />
+        <div className="absolute bottom-0 left-1/3 h-64 w-64 rounded-full bg-red-900/10 blur-[100px]" />
 
-        {/* LEFT SIDE */}
-        <div>
-          {/* Small heading */}
-          <p className="mb-5 text-sm font-medium uppercase tracking-[0.2em] text-cyan-400">
-            Computer Science Engineering Student
+        <div className="absolute right-10 top-20 h-72 w-72 rounded-full border border-[#D4AF37]/10" />
+        <div className="absolute right-20 top-30 h-52 w-52 rounded-full border border-[#E31E36]/10" />
+      </div>
+
+      <div className="relative z-10 grid w-full items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+
+        <div className="hero-content">
+
+          <p className="mb-5 text-sm font-bold uppercase tracking-[0.3em] text-[#E31E36]">
+            Computer Science Student
           </p>
 
-          {/* Name */}
-          <h1 className="max-w-4xl text-5xl font-bold leading-[1.05] tracking-tight text-slate-100 sm:text-6xl lg:text-7xl">
-            Pruthvi Jagannath
-            <span className="block text-slate-400">
+          <h1 className="max-w-4xl text-5xl font-black leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
+            Prithvi Jagannath
+            <span className="block text-[#E31E36]">
               Haralayya
             </span>
           </h1>
 
-          {/* Introduction */}
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">
-            I build software projects to understand how technology works,
-            solve practical problems, and turn ideas into working systems.
+            Building ideas into reality through code, creativity,
+            and technology.
           </p>
 
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-500">
-            Currently exploring software development, AI, problem solving,
-            and real-world engineering projects.
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-400">
+            Computer Science Engineering student passionate about
+            software development, problem solving, AI, and building
+            real-world applications.
           </p>
 
-          {/* Buttons */}
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-9 flex flex-wrap gap-4">
 
-            {/* Projects */}
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#E31E36] px-6 py-3 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#ff304b] hover:shadow-lg hover:shadow-red-600/30"
             >
-              View my work
-              <ArrowRight size={16} />
+              View My Work
+              <ArrowRight size={18} />
             </a>
 
-            {/* Contact */}
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-900"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#D4AF37] px-6 py-3 font-bold text-[#D4AF37] transition duration-300 hover:-translate-y-1 hover:bg-[#D4AF37] hover:text-black"
             >
-              Contact me
+              Contact Me
             </a>
 
           </div>
 
-          {/* Social Links */}
-          <div className="mt-7 flex items-center gap-5">
+          <div className="mt-8 flex items-center gap-6">
 
-            {/* GitHub */}
             <a
               href="https://github.com/pruthviharalayya5-droid"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-slate-500 transition hover:text-slate-200"
+              className="flex items-center gap-2 text-sm text-slate-400 transition hover:text-[#E31E36]"
             >
-              <span className="text-xs font-bold">GH</span>
+              <span className="font-bold">GH</span>
               GitHub
             </a>
 
-            {/* LinkedIn */}
             <a
               href="https://www.linkedin.com/in/prithvijagannathharalayya/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-slate-500 transition hover:text-slate-200"
+              className="flex items-center gap-2 text-sm text-slate-400 transition hover:text-[#D4AF37]"
             >
-              <span className="text-xs font-bold">in</span>
+              <span className="flex h-5 w-5 items-center justify-center rounded-sm bg-[#D4AF37] text-xs font-bold text-black">
+                in
+              </span>
               LinkedIn
             </a>
 
           </div>
+
         </div>
 
-        {/* RIGHT SIDE */}
-        <div className="lg:justify-self-end">
+        <div className="hero-card lg:justify-self-end">
           <div className="relative max-w-sm">
 
-            {/* Main Focus Card */}
-            <div className="border border-slate-800 bg-slate-900/60 p-6">
+            <div className="absolute -inset-3 rounded-xl bg-[#E31E36]/20 blur-2xl transition duration-700 hover:bg-[#E31E36]/35" />
 
-              {/* Card Header */}
-              <div className="mb-8 flex items-center justify-between border-b border-slate-800 pb-4">
+            <div className="relative border border-[#E31E36]/40 bg-[#1c0a10]/95 p-7 shadow-2xl shadow-red-950/40 backdrop-blur-sm transition duration-500 hover:-translate-y-2 hover:border-[#D4AF37]/60 hover:shadow-red-950/70">
 
-                <span className="font-mono text-xs text-slate-500">
+              <div className="mb-8 flex items-center justify-between border-b border-[#E31E36]/30 pb-4">
+
+                <span className="font-mono text-xs tracking-widest text-[#D4AF37]">
                   CURRENT_FOCUS
                 </span>
 
                 <span className="flex items-center gap-2 text-xs text-emerald-400">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
                   Learning
                 </span>
 
               </div>
 
-              {/* Focus Items */}
-              <div className="space-y-6">
+              <div className="space-y-8">
 
-                {/* Software Development */}
                 <div>
-                  <div className="mb-2 flex items-center gap-3">
+                  <div className="mb-3 flex items-center gap-3">
+                    <Code2 size={22} className="text-[#E31E36]" />
 
-                    <Code2
-                      size={19}
-                      className="text-cyan-400"
-                    />
-
-                    <h3 className="font-semibold text-slate-100">
+                    <h3 className="font-bold text-white">
                       Software Development
                     </h3>
-
                   </div>
 
-                  <p className="pl-8 text-sm leading-relaxed text-slate-500">
-                    Building projects while improving programming,
-                    data structures, and development fundamentals.
+                  <p className="pl-9 text-sm leading-relaxed text-slate-400">
+                    Building applications and improving programming,
+                    data structures, and development skills.
                   </p>
                 </div>
 
-                {/* AI */}
                 <div>
-                  <div className="mb-2 flex items-center gap-3">
+                  <div className="mb-3 flex items-center gap-3">
+                    <span className="font-bold text-[#D4AF37]">AI</span>
 
-                    <span className="font-mono text-sm font-bold text-cyan-400">
-                      AI
-                    </span>
-
-                    <h3 className="font-semibold text-slate-100">
-                      Exploring AI
+                    <h3 className="font-bold text-white">
+                      Exploring Artificial Intelligence
                     </h3>
-
                   </div>
 
-                  <p className="pl-8 text-sm leading-relaxed text-slate-500">
-                    Experimenting with practical AI tools and systems
-                    through personal projects.
+                  <p className="pl-9 text-sm leading-relaxed text-slate-400">
+                    Exploring practical AI tools and intelligent systems
+                    through projects.
                   </p>
                 </div>
 
               </div>
-            </div>
 
-            {/* Bottom Label */}
-            <div className="mt-4 flex items-center justify-between font-mono text-xs text-slate-600">
+              <div className="mt-9 border-t border-[#E31E36]/30 pt-5">
 
-              <span>
-                BUILD → LEARN → IMPROVE
-              </span>
+                <p className="text-center font-black tracking-[0.25em] text-[#D4AF37]">
+                  BUILD • LEARN • IMPROVE
+                </p>
 
-              <ArrowDown size={14} />
+              </div>
 
             </div>
-
           </div>
         </div>
 
       </div>
+
+      <div className="pointer-events-none absolute bottom-7 left-1/2 z-10 hidden -translate-x-1/2 animate-bounce text-[#D4AF37] md:block">
+        <ArrowDown size={23} />
+      </div>
+
     </section>
   );
 }

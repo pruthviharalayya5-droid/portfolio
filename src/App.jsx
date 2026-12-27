@@ -1,3 +1,4 @@
+
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -7,6 +8,7 @@ import Education from './components/Education';
 import Highlights from './components/Highlights';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import Reveal from './components/Reveal';
 
 function App() {
   return (
@@ -14,12 +16,12 @@ function App() {
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Education />
-        <Highlights />
-        <Contact />
+        <Reveal variant="left"><About /></Reveal>
+        <Reveal variant="right" delay={100}><Skills /></Reveal>
+        <Reveal variant="zoom"><Projects /></Reveal>
+        <Reveal variant="left" delay={100}><Education /></Reveal>
+        <Reveal variant="right"><Highlights /></Reveal>
+        <Reveal variant="zoom"><Contact /></Reveal>
       </main>
       <Footer />
     </div>
