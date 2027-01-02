@@ -1,4 +1,4 @@
-
+import ViratAssistant from './components/ViratAssistant';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -24,6 +24,7 @@ function App() {
         <Reveal variant="zoom"><Contact /></Reveal>
       </main>
       <Footer />
+      <ViratAssistant />
     </div>
   );
 }
